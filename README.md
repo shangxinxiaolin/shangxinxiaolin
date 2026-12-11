@@ -24,10 +24,9 @@
 ## 👨‍💻 About Me
 
 - **后端与全栈**：关注 RESTful 服务、数据库驱动的应用，以及容器化开发与部署。
-- **AI 应用实践**：通过灵犀客服探索 Agent 编排、RAG 检索和业务服务集成。
 - **开发者工具**：构建 Token Show，让 AI 编程工具的 Token 用量更直观。
 - **边学边做**：在 Redis MQ 中实践 Go、Redis Streams 与消息队列设计。
-- **持久化执行**：Spool，面向 Java Agent 的可恢复运行时，探索步骤重放、租约与崩溃恢复。
+- **持久化执行**：Spool，面向量化交易决策的可恢复 Java Agent 运行时，探索步骤重放、租约与崩溃恢复。
 
 <a name="selected-projects"></a>
 
@@ -45,19 +44,7 @@
 
 ---
 
-### 02 / [灵犀客服 · Lingxi](https://github.com/shangxinxiaolin/user-help)
-
-**把 AI Agent 与真实业务流程连接起来。**
-
-面向微服务架构的智能客服系统：Python 负责 Agent 与 RAG，Java 承载核心业务，通过 gRPC 协作。提供流式对话、操作确认与 Docker Compose 编排。
-
-`Java` `Spring Boot` `Python` `FastAPI` `LangGraph` `gRPC` `Docker`
-
-[查看源码 →](https://github.com/shangxinxiaolin/user-help) · [了解架构 ↗](https://github.com/shangxinxiaolin/user-help#架构图)
-
----
-
-### 03 / [Redis MQ](https://github.com/shangxinxiaolin/redis-mq)
+### 02 / [Redis MQ](https://github.com/shangxinxiaolin/redis-mq)
 
 **从零理解消息如何被可靠地传递。**
 
@@ -69,13 +56,13 @@
 
 ---
 
-### 04 / [Spool](https://github.com/shangxinxiaolin/Spool)
+### 03 / [Spool](https://github.com/shangxinxiaolin/Spool)
 
-**让 Java Agent 的长流程中断后还能接着跑。**
+**面向量化交易决策的可恢复 Java Agent 运行时。**
 
-面向 Java Agent 的可恢复执行运行时：Agent 写成普通的同步方法，模型调用、工具执行与人工审批按步骤记录在 SQLite 中；进程重启或审批结束后从头重放，已完成的步骤直接复用结果。
+面向 Java Agent 的可恢复运行时：步骤按顺序记录在 SQLite 中，进程重启后从头重放，已完成的步骤直接复用结果，每个步骤带稳定的幂等键。用于量化交易的决策慢层，让一次调仓在崩溃后从断点继续；执行引擎与意图协议目前是设计，尚未实现。
 
-`Java` `JDK 21` `SQLite` `Virtual Threads` `Durable Execution`
+`Java` `JDK 21` `SQLite` `Virtual Threads` `Durable Execution` `Quant`
 
 [查看源码 →](https://github.com/shangxinxiaolin/Spool) · [已验证的运行行为 ↗](https://github.com/shangxinxiaolin/Spool/blob/main/docs/verified-behavior.md)
 

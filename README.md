@@ -26,7 +26,7 @@
 - **后端与全栈**：关注 RESTful 服务、数据库驱动的应用，以及容器化开发与部署。
 - **开发者工具**：构建 Token Show，让 AI 编程工具的 Token 用量更直观。
 - **边学边做**：在 Redis MQ 中实践 Go、Redis Streams 与消息队列设计。
-- **持久化执行**：Spool，面向量化交易决策的可恢复 Java Agent 运行时，探索步骤重放、租约与崩溃恢复。
+- **持久化执行**：Spool，面向量化 Agent 实盘交易与风控的 Java Runtime；持久化内核已可运行，用步骤重放、租约栅栏和幂等键让交易决策在崩溃后从断点继续。
 
 <a name="selected-projects"></a>
 
@@ -34,13 +34,17 @@
 
 ### 01 / [Spool](https://github.com/shangxinxiaolin/Spool)
 
-**面向量化交易决策的可恢复 Java Agent 运行时。**
+**面向量化 Agent 实盘交易与风控的 Java Runtime。**
 
-面向 Java Agent 的可恢复运行时：步骤按顺序记录在 SQLite 或 PostgreSQL 中，进程重启后从头重放，已完成的步骤直接复用结果，每个步骤带稳定的幂等键；换用 PostgreSQL 后，多个进程共用一个队列。用于量化交易的决策慢层，让一次调仓在崩溃后从断点继续；执行引擎与意图协议目前是设计，尚未实现。
+面向需要审批、持仓约束和成交对账的非高频量化策略：模型可以提出交易意图，最终下单权属于执行层。目标是让 Agent 在进程重启、断线或成交回报迟到之后，仍能回答：当时为什么决定交易？这笔单在券商那里是什么状态？账户现在还能承担多少风险？
+
+现在可以运行的是持久化执行内核：用普通的同步 Java 方法写 Agent，等待审批或定时器时运行挂起，不占线程。步骤按顺序记录在 SQLite 或 PostgreSQL 中，进程重启后从头重放，已有回执的步骤直接复用结果，每个步骤带稳定的幂等键；换用 PostgreSQL 后，多个进程共用一个队列。内核由 11 道行为栅栏把关，在两种后端上各跑一遍，其中包括在步骤执行中杀掉一个真实进程，再由另一个进程从断点接管。意图协议、账户风控、订单台账、模拟盘和券商接入仍是设计，当前版本不能独立用于实盘。
+
+下一步是让一笔单走完：先在模拟场所跑通「提案 → 风控预留 → 发单 → 部分成交 → 撤单 → 对账」，再在模拟场所已经接单、本地尚无回执时强杀执行进程，以场所台账核对订单数、成交和剩余预留；通过之后才接入首个券商。
 
 `Java` `JDK 21` `SQLite` `PostgreSQL` `Virtual Threads` `Durable Execution` `Quant`
 
-[查看源码 →](https://github.com/shangxinxiaolin/Spool) · [已验证的运行行为 ↗](https://github.com/shangxinxiaolin/Spool/blob/main/docs/verified-behavior.md)
+[查看源码 →](https://github.com/shangxinxiaolin/Spool) · [已验证的运行行为 ↗](https://github.com/shangxinxiaolin/Spool/blob/main/docs/verified-behavior.md) · [交易与风控设计 ↗](https://github.com/shangxinxiaolin/Spool/blob/main/docs/quant-domain-design.md)
 
 ---
 
@@ -83,6 +87,7 @@
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
   <img alt="Electron" src="https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white" />
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
   <img alt="Redis" src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
   <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />

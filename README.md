@@ -36,9 +36,9 @@
 
 **面向量化交易决策的可恢复 Java Agent 运行时。**
 
-面向 Java Agent 的可恢复运行时：步骤按顺序记录在 SQLite 中，进程重启后从头重放，已完成的步骤直接复用结果，每个步骤带稳定的幂等键。用于量化交易的决策慢层，让一次调仓在崩溃后从断点继续；执行引擎与意图协议目前是设计，尚未实现。
+面向 Java Agent 的可恢复运行时：步骤按顺序记录在 SQLite 或 PostgreSQL 中，进程重启后从头重放，已完成的步骤直接复用结果，每个步骤带稳定的幂等键；换用 PostgreSQL 后，多个进程共用一个队列。用于量化交易的决策慢层，让一次调仓在崩溃后从断点继续；执行引擎与意图协议目前是设计，尚未实现。
 
-`Java` `JDK 21` `SQLite` `Virtual Threads` `Durable Execution` `Quant`
+`Java` `JDK 21` `SQLite` `PostgreSQL` `Virtual Threads` `Durable Execution` `Quant`
 
 [查看源码 →](https://github.com/shangxinxiaolin/Spool) · [已验证的运行行为 ↗](https://github.com/shangxinxiaolin/Spool/blob/main/docs/verified-behavior.md)
 

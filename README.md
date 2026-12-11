@@ -27,6 +27,7 @@
 - **AI 应用实践**：通过灵犀客服探索 Agent 编排、RAG 检索和业务服务集成。
 - **开发者工具**：构建 Token Show，让 AI 编程工具的 Token 用量更直观。
 - **边学边做**：在 Redis MQ 中实践 Go、Redis Streams 与消息队列设计。
+- **持久化执行**：Spool，面向 Java Agent 的可恢复运行时，探索步骤重放、租约与崩溃恢复。
 
 <a name="selected-projects"></a>
 
@@ -65,6 +66,18 @@
 `Go` `Redis Streams` `Message Queue` `Learning Project`
 
 [查看源码 →](https://github.com/shangxinxiaolin/redis-mq) · [阅读文档 ↗](https://github.com/shangxinxiaolin/redis-mq#-文档)
+
+---
+
+### 04 / [Spool](https://github.com/shangxinxiaolin/Spool)
+
+**让 Java Agent 的长流程中断后还能接着跑。**
+
+面向 Java Agent 的可恢复执行运行时：Agent 写成普通的同步方法，模型调用、工具执行与人工审批按步骤记录在 SQLite 中；进程重启或审批结束后从头重放，已完成的步骤直接复用结果。
+
+`Java` `JDK 21` `SQLite` `Virtual Threads` `Durable Execution`
+
+[查看源码 →](https://github.com/shangxinxiaolin/Spool) · [已验证的运行行为 ↗](https://github.com/shangxinxiaolin/Spool/blob/main/docs/verified-behavior.md)
 
 <a name="tech-stack"></a>
 
